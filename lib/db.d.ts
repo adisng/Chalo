@@ -66,6 +66,7 @@ export type RecordVisitInput = {
 }
 
 export const COUNSELOR_ID: string
+export function getActiveCounselorId(): string
 export const SCHEMA_VERSION: number
 export const db: Dexie & {
   counselors: Table<{id:string;name:string;updatedAt:string},string>
