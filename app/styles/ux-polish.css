@@ -325,3 +325,25 @@ label.file-button { touch-action: manipulation; }
   .local-dashboard-grid .hero-card { min-height: 190px; }
   .local-dashboard-grid .hero-card::after { content: none; }
 }
+
+.local-logout {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 11px;
+}
+.local-logout:hover { background: color-mix(in srgb, var(--missed) 10%, var(--surface)); color: var(--missed); }
+
+@media (max-width: 767px) {
+  .workspace-top-actions { display: flex; flex: none; align-items: center; }
+  .workspace-top-actions .workspace-live { display: none; }
+  .workspace-top-actions .ghost { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 42px; padding: 8px 10px; white-space: nowrap; }
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 600px) and (max-width: 900px) {
+  .local-sidebar-user > span { display: none; }
+  .local-logout { margin-inline: auto; }
+}
+.settings-card .danger.full { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
