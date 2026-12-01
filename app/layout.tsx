@@ -9,6 +9,7 @@ import './styles/brand.css'
 import './styles/modal.css'
 import './styles/ios.css'
 import './styles/workspace.css'
+import './styles/ux-polish.css'
 import SplashGate from '../components/SplashGate'
 import PwaUpdate from '../components/PwaUpdate'
 

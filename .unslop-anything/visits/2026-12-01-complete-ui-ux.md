@@ -1,0 +1,36 @@
+# Chalo complete UI/UX pass — 2026-12-01
+
+## Scope
+Reviewed and refined the main local field workflow and shared volunteer workspace for responsive web and mobile. Preserved the pearl, copper, and navy brand tokens and per-volunteer schedule separation.
+
+## Detection before treatment
+Ran:
+
+```sh
+node /Users/adityasingh/.codex/skills/unslop-anything/scripts/detect.js app components --platform web --json
+```
+
+Initial findings: placeholder-only password field label, colored greeting shadow, reduced-motion gap in pull-to-refresh, unclear shared-workspace status dot, and broad `transition-all` on the shared button primitive.
+
+## Treatment
+- Replaced text glyph navigation and quick-action icons with Lucide icons; exposed the current page semantically.
+- Added a visible password label, password autocomplete, and a comfortable touch height.
+- Made the greeting and hero styling cleaner, reduced oversized ornamentation and elevation, and unified rounded cards and motion behavior.
+- Kept shared workspace status text explicit as Online/Offline; its dot is supplementary only.
+- Made schedule statuses textual, improved row grouping and touch target sizing, and made session completion visible by shape as well as color.
+- Increased form control sizes, retained focus visibility, and allowed keyboard access to the Excel picker.
+- Added reduced-motion behavior for pull-to-refresh and global transitions.
+- Added accessible loading and selected-navigation states.
+
+## After-treatment check
+The detector was rerun. Two minor flags remain: the detector still matches a greeting shadow declaration despite it being set to `text-shadow: none`, and a real Online/Offline dot that is accompanied by a visible text label. These are reviewed and non-blocking.
+
+`git diff --check` passed. Typecheck and production build were attempted but could not run: PNPM tried to recreate `node_modules`, then could not resolve `registry.npmjs.org` (`ENOTFOUND`). The package lock was unchanged. No browser screenshots, 200% zoom check, keyboard walkthrough, performance profile, or dark-mode visual inspection were available in this environment.
+
+## Review scores
+- Native fit: 4/5 — mobile-first touch controls and viewport-safe layout reinforced.
+- State coverage: 4/5 — loading, online/offline, schedule outcome, and focus states surfaced.
+- Accessibility: 4/5 — labels, live status, focus, reduced motion, and text status added.
+- Performance: not measured.
+
+Scores are code-review estimates, not automated accessibility or visual test results.
