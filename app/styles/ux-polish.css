@@ -347,3 +347,9 @@ label.file-button { touch-action: manipulation; }
   .local-logout { margin-inline: auto; }
 }
 .settings-card .danger.full { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+
+.workspace-auth-card { width: min(100%, 540px); margin-inline: auto; }
+.workspace-auth-card h1 { margin: 0; line-height: 1.15; }
+.workspace-auth-footnote { margin: 0; font-size: 12px; }
+.workspace-auth-card .workspace-notice,
+.workspace-auth-card .workspace-error { margin: 0; }
