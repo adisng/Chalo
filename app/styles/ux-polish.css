@@ -75,9 +75,52 @@ label.file-button { touch-action: manipulation; }
 .settings-card { box-shadow: none; }
 .local-panel,
 .workspace-card { border-radius: var(--radius-card); }
-.local-today-plan { padding: 0; border: 0; background: transparent; }
-.local-today-plan > .section-heading { margin: 0 2px 12px; }
+.local-today-plan {
+  margin-top: 0;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+.local-today-plan > .section-heading {
+  margin: 0 0 16px;
+  padding: 0 0 14px;
+  border-bottom: 1px solid var(--border);
+}
+.local-today-plan .home-plan h3 { margin: 4px 0 0; font-size: 21px; line-height: 1.25; }
+.local-today-plan .sync-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 11px;
+  border: 1px solid color-mix(in srgb, var(--done) 28%, var(--border));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--done) 10%, var(--surface));
+  color: var(--done);
+  font-size: 12px;
+  font-weight: 750;
+  white-space: nowrap;
+}
 .local-today-plan .empty-card { border-style: solid; }
+.local-today-plan .stack { display: grid; gap: 10px; }
+.local-dashboard-grid .visit-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 340px);
+  grid-template-areas: "meta select" "title select" "detail actions";
+  align-items: center;
+  gap: 8px 22px;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface-2);
+}
+.local-dashboard-grid .visit-card .card-top { grid-area: meta; justify-content: flex-start; gap: 10px; }
+.local-dashboard-grid .visit-card h3 { grid-area: title; min-width: 0; margin: 0; overflow-wrap: anywhere; font-size: 17px; line-height: 1.35; }
+.local-dashboard-grid .visit-card p { grid-area: detail; min-width: 0; margin: 0; overflow-wrap: anywhere; color: var(--text-muted); line-height: 1.4; }
+.local-dashboard-grid .visit-card select { grid-area: select; width: 100%; min-width: 0; margin: 0; }
+.local-dashboard-grid .visit-card .action-row { grid-area: actions; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; width: 100%; }
+.local-dashboard-grid .visit-card .action-row button { grid-column: auto; grid-row: auto; min-width: 0; min-height: 42px; padding: 8px 6px; font-size: 12px; white-space: nowrap; }
 
 .quick-actions button {
   min-height: 72px;
@@ -210,11 +253,21 @@ label.file-button { touch-action: manipulation; }
   .content { padding-inline: 14px; }
   .home-greeting h2 { font-size: 32px; }
   .hero-card { padding: 18px 16px; }
+  .local-today-plan { padding: 15px; }
   .section-heading { gap: 8px; }
   .schedule-row { gap: 7px; padding-inline: 8px; }
   .schedule-row time { width: 62px; flex: none; }
   .schedule-row .status-dot { min-width: 60px; }
   .workspace-report-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 767px) {
+  .local-dashboard-grid .visit-card {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "meta" "title" "detail" "select" "actions";
+    gap: 9px;
+    padding: 14px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
