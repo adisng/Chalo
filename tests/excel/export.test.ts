@@ -11,7 +11,7 @@ describe('buildWorkspaceWorkbook', () => {
       visits: [{ id: 'p1', volunteerId: 'v1', hostelId: 'h1', date: '2026-11-02', plannedSessions: [3, 4], outcome: 'planned' }],
       logs: [{ id: 'l1', volunteerId: 'v1', hostelId: 'h1', date: '2026-11-02', sessionsTaught: [3, 4], outcome: 'done' }],
     })
-    expect(workbook.SheetNames).toEqual(['Schedule', 'Assignments', 'Progress'])
+    expect(workbook.SheetNames).toEqual(['Schedule', 'Assignments', 'Progress', 'Summary'])
     const schedule = XLSX.utils.sheet_to_json<any>(workbook.Sheets.Schedule)
     const assignments = XLSX.utils.sheet_to_json<any>(workbook.Sheets.Assignments)
     const progress = XLSX.utils.sheet_to_json<any>(workbook.Sheets.Progress)

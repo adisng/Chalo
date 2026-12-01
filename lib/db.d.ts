@@ -8,7 +8,9 @@ export type LocalHostel = {
   name: string
   type: string
   location: string
+  totalSessions?: number
   archivedAt?: string | null
+  deletedAt?: string | null
   done?: number
   partial?: number
   skipped?: number
@@ -35,8 +37,12 @@ export type LocalLog = {
   plannedVisitId?: string | null
   outcome?: string
   notes?: string
+  createdAt?: string
   deletedAt?: string | null
   updatedAt?: string
+  workspaceId?: string
+  volunteerId?: string
+  syncState?: 'pending' | 'failed'
 }
 
 export type SessionOverride = {
@@ -70,6 +76,7 @@ export const db: Dexie & {
   milestones: Table<Record<string,unknown>,string>
   tasks: Table<Record<string,unknown>,string>
   meta: Table<Record<string,unknown>,string>
+  syncOutbox: Table<Record<string,unknown>,string>
 }
 export function seedCounselor(): Promise<void>
 export function initializeStorage(): Promise<{persisted:boolean|null}>
