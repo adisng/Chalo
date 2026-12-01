@@ -16,13 +16,9 @@ const fmt = (d:string) => new Intl.DateTimeFormat('en-IN',{day:'2-digit',month:'
 const parseSessions = (raw:string) => raw.split(',').flatMap(part=>{const value=part.trim(); if(value.includes('-')){const [start,end]=value.split('-').map(Number); return Number.isInteger(start)&&Number.isInteger(end)&&end>=start?Array.from({length:end-start+1},(_,i)=>start+i):[]} const number=Number(value); return Number.isInteger(number)?[number]:[]}).filter((session,index,array)=>session>=1&&session<=64&&array.indexOf(session)===index).sort((a,b)=>a-b)
 
 export default function Page() {
-  const [activeUser,setActiveUser]=useState<string|null|undefined>(undefined)
+  const [activeUser,setActiveUser]=useState<string|null>(null)
   const [selectedProfile,setSelectedProfile]=useState<string|null>(null)
   const [loginError,setLoginError]=useState('')
-  useEffect(()=>{
-    const saved=window.sessionStorage.getItem('chalo:selectedProfileSession')
-    setActiveUser(['Aditya','Tansi',"Vichitra ma'am"].includes(saved||'')?saved:null)
-  },[])
   const chooseProfile=(name:string)=>{
     setLoginError('')
     setSelectedProfile(name)
@@ -32,15 +28,12 @@ export default function Page() {
     const name=selectedProfile
     if(!name)return
     window.localStorage.setItem('chalo:activeUser',name)
-    window.sessionStorage.setItem('chalo:selectedProfileSession',name)
     setActiveUser(name)
   }
   const logout=async()=>{
-    window.sessionStorage.removeItem('chalo:selectedProfileSession')
     setSelectedProfile(null)
     setActiveUser(null)
   }
-  if(activeUser===undefined)return <main className="loading" role="status">Loading Chalo…</main>
   if(activeUser===null){
     if(selectedProfile)return <ProfilePassword name={selectedProfile} error={loginError} onBack={()=>{setSelectedProfile(null);setLoginError('')}} onSubmit={unlockProfile}/>
     return <ProfilePicker onChoose={chooseProfile}/>
