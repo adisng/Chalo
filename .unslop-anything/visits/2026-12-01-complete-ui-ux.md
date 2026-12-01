@@ -34,3 +34,8 @@ The detector was rerun. Two minor flags remain: the detector still matches a gre
 - Performance: not measured.
 
 Scores are code-review estimates, not automated accessibility or visual test results.
+
+## Follow-up: desktop first load
+The local first-load profile gate was initialized as visible, causing a profile welcome screen on every clean start; that gate and its sidebar switch control were removed so the app opens directly into the saved device profile. The desktop hero sun was removed from its source declaration. A compact left-rail desktop layout now activates on fine-pointer desktop browsers at 600–900 CSS pixels, which also covers common browser-zoomed desktop viewports. The narrow desktop rail keeps labels available to assistive technology via explicit aria-label/title attributes.
+
+Static verification after this follow-up: `git diff --check` passed; source scan confirms the startup profile gate and switch control are absent and the hero pseudo-element is disabled. Browser and compiler checks remain unavailable because dependencies were removed by PNPM and the npm registry cannot be resolved in this environment.
