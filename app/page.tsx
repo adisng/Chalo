@@ -41,8 +41,10 @@ export default function Page() {
     setActiveUser(null)
   }
   if(activeUser===undefined)return <main className="loading" role="status">Loading Chalo…</main>
-  if(!activeUser&&!selectedProfile)return <ProfilePicker onChoose={chooseProfile}/>
-  if(!activeUser&&selectedProfile)return <ProfilePassword name={selectedProfile} error={loginError} onBack={()=>{setSelectedProfile(null);setLoginError('')}} onSubmit={unlockProfile}/>
+  if(activeUser===null){
+    if(selectedProfile)return <ProfilePassword name={selectedProfile} error={loginError} onBack={()=>{setSelectedProfile(null);setLoginError('')}} onSubmit={unlockProfile}/>
+    return <ProfilePicker onChoose={chooseProfile}/>
+  }
   return <LocalPage key={activeUser} activeUser={activeUser} onLogout={logout}/>
 }
 
