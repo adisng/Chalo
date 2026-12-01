@@ -52,24 +52,24 @@ function LocalPage() {
   const touchMove=(event:React.TouchEvent)=>{const element=event.currentTarget as HTMLElement;const start=Number(element.dataset.pullStart||0); if(start&&window.scrollY===0){const distance=Math.min(Math.max(event.touches[0].clientY-start,0),96); setPullDistance(distance)}}
   const touchEnd=(event:React.TouchEvent)=>{const element=event.currentTarget as HTMLElement;const start=Number(element.dataset.pullStart||0); const distance=Number(element.dataset.pullDistance||pullDistance); delete element.dataset.pullStart; if(start&&distance>=64&&!refreshing)void refreshFromPull(); else setPullDistance(0)}
   if(loading)return <main className="loading">Loading your field log…</main>
-  if(showProfilePicker)return <main className="app-shell" style={{minHeight:'100dvh',display:'grid',placeItems:'center',padding:24,position:'relative',overflow:'hidden'}}>
+  if(showProfilePicker)return <main className="app-shell" style={{minHeight:'100dvh',display:'grid',placeItems:'center',padding:'20px 16px',position:'relative',overflow:'hidden'}}>
     <div style={{position:'absolute',inset:0,display:'grid',placeItems:'center',pointerEvents:'none',opacity:introDone?0:1,transform:introDone?'scale(0.88)':'scale(1)',transition:'opacity 450ms ease, transform 450ms ease'}}>
-      <img src="/brand/chalo-logo.svg" alt="Chalo" style={{width:140}} />
+      <img src="/brand/chalo-logo.svg" alt="Chalo" style={{width:'clamp(110px,32vw,140px)'}} />
     </div>
-    <section style={{width:'min(100%,640px)',textAlign:'center',display:'grid',gap:24,opacity:introDone?1:0,transform:introDone?'translateY(0)':'translateY(14px)',transition:'opacity 500ms ease 150ms, transform 500ms ease 150ms',pointerEvents:introDone?'auto':'none'}}>
-      <div><h1 style={{fontSize:28,margin:'0 0 6px'}}>Who&apos;s using Chalo?</h1><p style={{color:'var(--text-muted)',margin:0}}>Choose your profile to continue</p></div>
-      <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(150px,1fr))',gap:16}}>
+    <section style={{width:'min(100%,640px)',textAlign:'center',display:'grid',gap:20,opacity:introDone?1:0,transform:introDone?'translateY(0)':'translateY(14px)',transition:'opacity 500ms ease 150ms, transform 500ms ease 150ms',pointerEvents:introDone?'auto':'none'}}>
+      <div><h1 style={{fontSize:'clamp(22px,6vw,28px)',margin:'0 0 6px'}}>Who&apos;s using Chalo?</h1><p style={{color:'var(--text-muted)',margin:0,fontSize:14}}>Choose your profile to continue</p></div>
+      <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(120px,1fr))',gap:12}}>
         {[{name:"Vichitra ma'am",role:'Supervisor',initial:'V',color:'#2a3377'},{name:'Aditya',role:'Volunteer',initial:'A',color:'#0f766e'},{name:'Tansi',role:'Volunteer',initial:'T',color:'#b45309'}].map((p)=>(
-          <button key={p.name} type="button" onClick={()=>{setPendingUser(p.name);setProfilePassword('');setProfileError('')}} style={{display:'grid',justifyItems:'center',gap:10,padding:'24px 16px',borderRadius:18,border:pendingUser===p.name?'2px solid var(--primary)':'1px solid var(--border)',background:'var(--surface)',boxShadow:'var(--shadow)',cursor:'pointer'}}>
-            <span style={{width:68,height:68,borderRadius:16,display:'grid',placeItems:'center',background:p.color,color:'#fff',fontSize:28,fontWeight:800}}>{p.initial}</span>
-            <strong style={{fontSize:16,color:'var(--text)'}}>{p.name}</strong>
+          <button key={p.name} type="button" onClick={()=>{setPendingUser(p.name);setProfilePassword('');setProfileError('')}} style={{display:'grid',justifyItems:'center',gap:8,padding:'18px 12px',borderRadius:16,border:pendingUser===p.name?'2px solid var(--primary)':'1px solid var(--border)',background:'var(--surface)',boxShadow:'var(--shadow)',cursor:'pointer'}}>
+            <span style={{width:56,height:56,borderRadius:14,display:'grid',placeItems:'center',background:p.color,color:'#fff',fontSize:24,fontWeight:800}}>{p.initial}</span>
+            <strong style={{fontSize:15,color:'var(--text)'}}>{p.name}</strong>
             <small style={{fontSize:12,color:'var(--text-muted)'}}>{p.role}</small>
           </button>
         ))}
       </div>
-      {pendingUser&&<form onSubmit={submitProfilePassword} style={{display:'grid',gap:10,maxWidth:320,margin:'0 auto',width:'100%',padding:16,borderRadius:14,border:'1px solid var(--border)',background:'var(--surface)'}}>
+      {pendingUser&&<form onSubmit={submitProfilePassword} style={{display:'grid',gap:10,maxWidth:340,margin:'0 auto',width:'100%',padding:16,borderRadius:14,border:'1px solid var(--border)',background:'var(--surface)'}}>
         <strong style={{fontSize:14}}>Enter password for {pendingUser}</strong>
-        <input type="password" autoFocus required value={profilePassword} onChange={(e)=>{setProfilePassword(e.target.value);setProfileError('')}} placeholder="Password" style={{minHeight:42,padding:'8px 12px',borderRadius:10,border:'1px solid var(--border)',background:'var(--surface-2)',color:'var(--text)'}} />
+        <input type="password" autoFocus required value={profilePassword} onChange={(e)=>{setProfilePassword(e.target.value);setProfileError('')}} placeholder="Password" style={{minHeight:44,padding:'8px 12px',borderRadius:10,border:'1px solid var(--border)',background:'var(--surface-2)',color:'var(--text)',fontSize:16}} />
         {profileError&&<p style={{color:'var(--missed)',fontSize:12,margin:0}}>{profileError}</p>}
         <div style={{display:'flex',gap:8}}><button type="button" className="ghost" style={{flex:1}} onClick={()=>{setPendingUser(null);setProfilePassword('');setProfileError('')}}>Cancel</button><button type="submit" className="primary" style={{flex:1}}>Continue</button></div>
       </form>}
